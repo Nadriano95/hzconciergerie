@@ -227,6 +227,22 @@
             </select>
             <p class="field-error" id="error-bien-distance" data-en="Please specify the service you'd like.">Précisez la prestation souhaitée.</p>
           </div>
+
+          <label class="check-option">
+            <input type="checkbox" name="services[]" value="Aide à la personne" id="check-aide">
+            <span class="co-title" data-en="Personal assistance">Aide à la personne</span>
+          </label>
+          <div class="sub-field">
+            <select id="aide_type" name="aide_type">
+              <option value="" data-en="What kind of help?">Quel type d'aide ?</option>
+              <option value="Accompagnement aéroport / trajet" data-en="Airport / journey accompaniment">Accompagnement aéroport / trajet</option>
+              <option value="Courses et démarches sur place" data-en="Errands and shopping on site">Courses et démarches sur place</option>
+              <option value="Aide administrative / papiers" data-en="Paperwork / administrative help">Aide administrative / papiers</option>
+              <option value="Accompagnement à des rendez-vous" data-en="Accompanying to appointments">Accompagnement à des rendez-vous</option>
+              <option value="Plusieurs / autre" data-en="Several / other">Plusieurs / autre</option>
+            </select>
+            <p class="field-error" id="error-aide" data-en="Please specify the kind of help you need.">Précisez le type d'aide souhaité.</p>
+          </div>
         </div>
       </div>
 
@@ -354,6 +370,12 @@
     const prestationBienDistance = document.getElementById('prestation_bien_distance').value;
     if (bienDistanceCochee && !prestationBienDistance) {
       showError('error-bien-distance', 'prestation_bien_distance');
+      valid = false;
+    }
+
+    // Type d'aide obligatoire si "Aide à la personne" cochée
+    if (document.getElementById('check-aide').checked && !document.getElementById('aide_type').value) {
+      showError('error-aide', 'aide_type');
       valid = false;
     }
 
