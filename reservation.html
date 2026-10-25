@@ -213,6 +213,15 @@
           </label>
 
           <label class="check-option">
+            <input type="checkbox" name="services[]" value="Transfert (autre village)" id="check-village">
+            <span class="co-title" data-en="Transfer to another village">Transfert vers un autre village</span>
+          </label>
+          <div class="sub-field">
+            <input type="text" id="village_destination" name="village_destination" placeholder="Village de destination" data-en-placeholder="Destination village">
+            <p class="field-error" id="error-village" data-en="Please tell us which village you are going to.">Indiquez le village de destination.</p>
+          </div>
+
+          <label class="check-option">
             <input type="checkbox" name="services[]" value="Bien à distance" id="check-bien-distance">
             <span class="co-title" data-en="Remote property care">Bien à distance</span>
           </label>
@@ -370,6 +379,12 @@
     const prestationBienDistance = document.getElementById('prestation_bien_distance').value;
     if (bienDistanceCochee && !prestationBienDistance) {
       showError('error-bien-distance', 'prestation_bien_distance');
+      valid = false;
+    }
+
+    // Village obligatoire si "Transfert vers un autre village" coché
+    if (document.getElementById('check-village').checked && !document.getElementById('village_destination').value.trim()) {
+      showError('error-village', 'village_destination');
       valid = false;
     }
 
